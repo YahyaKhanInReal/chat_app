@@ -5,8 +5,8 @@ import 'package:get/get.dart';
 
 class LoginController extends GetxController {
   final formKeyLogin = GlobalKey<FormState>();
-  final emailController = TextEditingController();
-  final passwordController = TextEditingController();
+  final emailControllerLogin = TextEditingController();
+  final passwordControllerLogin = TextEditingController();
 
   final isHiddenPassword = true.obs;
   final isLoading = false.obs;
@@ -40,8 +40,8 @@ class LoginController extends GetxController {
 
     try {
       await AuthService().login(
-        email: emailController.text.trim(),
-        password: passwordController.text,
+        email: emailControllerLogin.text.trim(),
+        password: passwordControllerLogin.text,
       );
 
       Get.snackbar("Login", "Successful!");
@@ -54,11 +54,12 @@ class LoginController extends GetxController {
     }
 
   }
+  //
+  // @override
+  // void onClose(){
+  //   emailControllerLogin.dispose();
+  //   passwordControllerLogin.dispose();
+  //   super.dispose();
+  // }
 
-  @override
-  void onClose() {
-    emailController.dispose();
-    passwordController.dispose();
-    super.onClose();
-  }
 }

@@ -43,7 +43,7 @@ class LoginScreen extends StatelessWidget {
 
                 ///TextFormFields
                 CustomInputField(
-                  controller: controller.emailController,
+                  controller: controller.emailControllerLogin,
                   validator: controller.validateEmail,
                   hintText: "Enter your email",
                   prefixIcon: Icon(Icons.email_outlined),
@@ -51,7 +51,7 @@ class LoginScreen extends StatelessWidget {
                 SizedBox(height: 10),
                 Obx(() {
                   return CustomInputField(
-                    controller: controller.passwordController,
+                    controller: controller.passwordControllerLogin,
                     validator: controller.validatePassword,
                     obscureText: controller.isHiddenPassword.value,
                     prefixIcon: Icon(Icons.lock_outline),

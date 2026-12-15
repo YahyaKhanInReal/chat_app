@@ -101,7 +101,7 @@ class SignUpScreen extends StatelessWidget {
                     TextButton(
                       // style: ButtonStyle(padding: .all(EdgeInsets.zero)),
                       onPressed: () {
-                        Get.toNamed(AppRoutes.login);
+                        Get.back();
                       },
                       child: Text("Login", style: AppTextStyles.button),
                     ),
