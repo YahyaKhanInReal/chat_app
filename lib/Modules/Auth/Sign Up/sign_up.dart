@@ -22,11 +22,13 @@ class SignUpScreen extends StatelessWidget {
               crossAxisAlignment: .start,
               mainAxisAlignment: .center,
               children: [
+
+                SizedBox(height: 100,),
                 ///Main Heading Text
                 Text("Create account", style: AppTextStyles.heading),
                 SizedBox(height: 5),
                 Text(
-                  "Join chatapp in less then a minute",
+                  "Join chat app in less then a minute",
                   style: AppTextStyles.caption,
                 ),
                 SizedBox(height: 30),

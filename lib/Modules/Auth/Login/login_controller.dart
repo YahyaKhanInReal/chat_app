@@ -37,23 +37,34 @@ class LoginController extends GetxController {
   Future<void> login() async {
     if (!formKeyLogin.currentState!.validate()) return;
     isLoading.value = true;
-
     try {
       await AuthService().login(
         email: emailControllerLogin.text.trim(),
         password: passwordControllerLogin.text,
       );
-
-      Get.snackbar("Login", "Successful!");
-
-      Get.offAllNamed(AppRoutes.home);
+      Get.offAllNamed(AppRoutes.home); // back dabane par login wapas na aaye
     } catch (e) {
-      Get.snackbar("Error", e.toString());
+      Get.snackbar('Login failed',e.toString() );
     } finally {
       isLoading.value = false;
     }
-
   }
+
+  Future<void> forgotPassword() async {
+    final email = emailControllerLogin.text.trim();
+    if (!GetUtils.isEmail(email)) {
+      Get.snackbar('Email', 'Pehle apna email likhein');
+      return;
+    }
+    try {
+      await AuthService().sendPasswordReset(email);
+      Get.snackbar('Email sent', 'Password reset link email par bhej diya');
+    } catch (e) {
+      Get.snackbar('Error', e.toString());
+    }
+  }
+
+  void goToSignup() => Get.toNamed(AppRoutes.signUp);
   //
   // @override
   // void onClose(){

@@ -25,6 +25,7 @@ class LoginScreen extends StatelessWidget {
               crossAxisAlignment: .start,
               mainAxisAlignment: .center,
               children: [
+                SizedBox(height: 70,),
                 Icon(
                   Icons.chat_bubble,
                   color: AppColors.primaryColor,
